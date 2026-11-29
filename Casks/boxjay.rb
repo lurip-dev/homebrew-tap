@@ -1,5 +1,5 @@
 cask "boxjay" do
-  arch arm: "", intel: "-intel"
+  arch intel: "-intel"
 
   version "1.0.1468"
   sha256 arm:   "46478f39dc47e0a13355d299c12438a536d59247fab55414a32e93f9b9ed4d91",
@@ -17,14 +17,15 @@ cask "boxjay" do
   end
 
   auto_updates true
+  depends_on :macos
 
   app "Boxjay.app"
 
-  uninstall quit:      "dev.lurip.boxjay",
-            launchctl: [
+  uninstall launchctl: [
               "dev.lurip.boxjay",
               "dev.lurip.boxjay.updatecheck",
-            ]
+            ],
+            quit:      "dev.lurip.boxjay"
 
   zap trash: [
     "~/Library/Application Support/Boxjay",

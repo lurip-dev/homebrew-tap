@@ -10,5 +10,7 @@ Homebrew casks for apps made by [LURIP](https://lurip.dev).
 brew install --cask lurip-dev/tap/boxjay
 ```
 
+If Homebrew refuses to load a cask from an untrusted tap, run `brew trust lurip-dev/tap` first.
+
 Boxjay updates itself. `brew uninstall --cask boxjay` removes the app; add `--zap` to also delete its mail data and
 settings from this Mac.
