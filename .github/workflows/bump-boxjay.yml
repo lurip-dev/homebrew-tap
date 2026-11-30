@@ -1,0 +1,43 @@
+name: Bump boxjay cask
+
+# Points Casks/boxjay.rb at the newest public release of lurip-dev/boxjay-releases. The SHA-256 of each DMG comes from
+# the digest GitHub keeps for every release asset, so nothing is downloaded.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release=$(gh api repos/lurip-dev/boxjay-releases/releases/latest)
+          version=$(jq -r '.tag_name | ltrimstr("v")' <<<"$release")
+          digest() { jq -r --arg n "$1" '.assets[] | select(.name == $n) | .digest | ltrimstr("sha256:")' <<<"$release"; }
+          arm=$(digest "Boxjay-$version.dmg")
+          intel=$(digest "Boxjay-$version-intel.dmg")
+          if [[ ! "$arm" =~ ^[0-9a-f]{64}$ || ! "$intel" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "Release $version lacks one of the DMGs or its digest; leaving the cask alone."
+            exit 0
+          fi
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/boxjay.rb)
+          if [[ "$current" == "$version" ]]; then
+            echo "Cask already at $version."
+            exit 0
+          fi
+          sed -i -e "s/^  version \".*\"$/  version \"$version\"/" \
+                 -e "s/^  sha256 arm:   \"[0-9a-f]*\",$/  sha256 arm:   \"$arm\",/" \
+                 -e "s/^         intel: \"[0-9a-f]*\"$/         intel: \"$intel\"/" Casks/boxjay.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "feat: boxjay $version"
+          git push
