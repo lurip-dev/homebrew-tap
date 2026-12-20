@@ -1,14 +1,14 @@
 cask "shellferry" do
   arch intel: "-intel"
 
-  version "1.0.444"
-  sha256 arm:   "0dd03138e6b295b7c5878badf9a8a9161ba86755a49668e956390121e198bf7e",
-         intel: "c2cabcc30871dd2b174267eadcb3317601731db6b863deb6d0a9adce89d5f8b7"
+  version "1.0.513"
+  sha256 arm:   "465af09dd3f20857659baa8bb7866d7249c3a04f62bdbf0b14a25f042d42964e",
+         intel: "e9e1aab2fc971ab327bacf5f6b5493a5f75df77d21be03b1788fede1726b73ab"
 
   url "https://github.com/lurip-dev/shellferry-releases/releases/download/v#{version}/Shellferry-#{version}#{arch}.dmg",
       verified: "github.com/lurip-dev/shellferry-releases/"
   name "Shellferry"
-  desc "SFTP and SCP file manager with an SSH terminal"
+  desc "SFTP, FTP, WebDAV and S3 file manager with an SSH terminal"
   homepage "https://shellferry.lurip.dev/"
 
   livecheck do
