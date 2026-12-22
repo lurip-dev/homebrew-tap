@@ -1,9 +1,9 @@
 cask "shellferry" do
   arch intel: "-intel"
 
-  version "1.0.531"
-  sha256 arm:   "e84f196ef7a6946e1e6b559d0431d8679cf0199d852942465604865d57b4d97f",
-         intel: "a7c69271a79fa5a0a137dce981de15fbf03c27fa122ce87860c14b5d05732c75"
+  version "1.0.545"
+  sha256 arm:   "f9c1e1ab14af4f4ff3838eee45204389ed0280d6d59767e8e32b526caf2912e2",
+         intel: "38294a29fc38da5ce7d4099bc4eb2026ee2354379f572dd58f397ebc61599c8b"
 
   url "https://github.com/lurip-dev/shellferry-releases/releases/download/v#{version}/Shellferry-#{version}#{arch}.dmg",
       verified: "github.com/lurip-dev/shellferry-releases/"
