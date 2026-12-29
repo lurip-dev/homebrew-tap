@@ -1,9 +1,9 @@
 cask "boxjay" do
   arch intel: "-intel"
 
-  version "1.0.2906"
-  sha256 arm:   "fadfd6cb123ae32f5907cff0133df6e946ff685239946566796f41161e63839d",
-         intel: "75455356e3f15405f6028c3a3e4876dfc8a177e0d815c5e7df7da4236cda38ef"
+  version "1.0.2912"
+  sha256 arm:   "62370ba9383ef7b702bc15da6d4bc994ff9ddafb434ca64bbe9c665f48682837",
+         intel: "2964d207471de0cf8fee6111bceaa04b21713b75c6175520393690a800b2e060"
 
   url "https://github.com/lurip-dev/boxjay-releases/releases/download/v#{version}/Boxjay-#{version}#{arch}.dmg",
       verified: "github.com/lurip-dev/boxjay-releases/"
